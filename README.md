@@ -1,12 +1,12 @@
 # Hi, I'm Tim 👋
 
-I'm a student and solo developer from Germany. I train small models that help AI agents use desktop apps and browsers, and I work on making local LLMs faster on AMD GPUs.
+I'm a 16-year-old student and solo developer from Germany. I train small models that help AI agents use desktop apps and browsers, and I work on making local LLMs faster on AMD GPUs.
 
 ## How does a local agent know where to click?
 
 An agent can decide to open Settings and still miss the gear icon. I built [Fovea](https://github.com/TimGasch/fovea) to handle that step. Give it a screenshot and an instruction like *“Click the settings icon”* and it returns a point on the screen. Coding agents can use it locally through an MCP server.
 
-- **Saccade** is my family of GUI grounding models trained from scratch. The weights are on Hugging Face for [Saccade-1 6M](https://huggingface.co/TimGasch/saccade-1-6m), [Saccade-1 29M](https://huggingface.co/TimGasch/saccade-1-29m) and [Saccade-1.1 6M](https://huggingface.co/TimGasch/saccade-1.1-6m).
+- **Saccade** is my family of GUI grounding models trained from scratch. I'm currently working on new versions of Saccade that perform significantly better than the previous releases. The released weights are on Hugging Face for [Saccade-1 6M](https://huggingface.co/TimGasch/saccade-1-6m), [Saccade-1 29M](https://huggingface.co/TimGasch/saccade-1-29m) and [Saccade-1.1 6M](https://huggingface.co/TimGasch/saccade-1.1-6m).
 - **FoveaBench-Real** is my benchmark for testing whether a predicted click lands on the intended element in real Windows and browser screenshots.
 
 ## Local inference and evaluation
