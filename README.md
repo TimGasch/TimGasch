@@ -1,59 +1,24 @@
 # Hi, I'm Tim 👋
 
-Solo developer from Germany, 16 year old student, working at the intersection of **machine learning, local-first AI and self-hosting**. I like understanding how things work under the hood, and making them faster, smaller and more private.
+I'm a student and solo developer from Germany. I train small models that help AI agents use desktop apps and browsers, and I work on making local LLMs faster on AMD GPUs.
 
-## 🚧 Currently building
+## How does a local agent know where to click?
 
-### A tiny GUI grounding model for AI harnesses
-Many LLMs can plan a task but struggle to click the right spot, especially smaller open-weight models (e.g. below 20B parameters). I'm building a dedicated grounding model that takes over this job inside AI harnesses.
+An agent can decide to open Settings and still miss the gear icon. I built [Fovea](https://github.com/TimGasch/fovea) to handle that step. Give it a screenshot and an instruction like *“Click the settings icon”* and it returns a point on the screen. Coding agents can use it locally through an MCP server.
 
-- **Purpose**: give LLMs that are weak at clicking a reliable way to locate UI elements
-- **Scope**: designed for both **browser** and **general desktop** use
-- **Size**: **under 30M parameters**
-- **Goal**: small enough to run locally on almost any device
+- **Saccade** is my family of GUI grounding models trained from scratch. The weights are on Hugging Face for [Saccade-1 6M](https://huggingface.co/TimGasch/saccade-1-6m), [Saccade-1 29M](https://huggingface.co/TimGasch/saccade-1-29m) and [Saccade-1.1 6M](https://huggingface.co/TimGasch/saccade-1.1-6m).
+- **FoveaBench-Real** is my benchmark for testing whether a predicted click lands on the intended element in real Windows and browser screenshots.
 
-### My own home server and voice assistant satellite
-Lately I've been putting a lot of work into running my own server and connecting it to real hardware at home.
+## Local inference and evaluation
 
-- **Voice assistant satellite**: brings my voice assistant beyond the PC
-- **Fast despite a heavy pipeline**: the satellite delivers a response within **2-3 seconds**, running the full **STT → LLM → realistic TTS** chain
-- **Local cat detection**: it can tell whether my cat is waiting at the front door, using **audio and video** from the door station (VTO) and **video** from the cameras on my NVR
-- **Fully local**: everything, from the voice pipeline to the cat detection, runs on my own hardware with no cloud involved 🐈
+I experiment with [speculative decoding in llama.cpp](https://github.com/TimGasch/llamacpp-mtp-speculative-rdna3) using Vulkan on AMD RDNA 3. I also compare how quantization affects memory use, generation speed and output quality.
 
-## 🔬 What I've been digging into lately
+To see how well small models like Gemma and Qwen handle longer tasks, I built a tool-calling benchmark with five difficulty levels based on the number of calls required.
 
-### Machine learning & LLMs
-- **Local LLM inference**: running and optimizing models with `llama.cpp` (Vulkan on AMD GPUs), comparing inference engines and their real-world trade-offs
-- **Quantization**: evaluating how low-bit quantization affects quality, speed and memory across model families
-- **Inference speed-ups**: speculative decoding, speculative prefill, persistent prefix KV-caching, streaming prefill
-- **Fine-tuning** LLMs locally on my own hardware
-- **Small, specialized models** for GUI grounding and agentic tool calling, and what it takes to train them efficiently without cloud compute
+## At home
 
-### Evaluation & benchmarking
-- Created a **GUI grounding benchmark** covering everyday **Windows** tasks and **browser/website** use
-- Built a custom **tool-calling benchmark framework** with five difficulty tiers, scaled by the number of tool calls, to compare small local models (e.g. Gemma and Qwen variants) on realistic agentic tasks
+My home server runs a voice assistant that usually answers in 2–3 seconds, including speech recognition, LLM inference and speech synthesis. It also handles a very specific computer vision task — letting me know when my cat is waiting at the front door. 🐈
 
-### Agents & tooling
-- Tool calling, MCP, and plugin/sandbox architectures for LLM agents
-- **Computer use**: GUI grounding for browser and desktop agents
-- Automation systems that let models act on a desktop safely
+I also build desktop automation tools for small businesses. I'm open to collaborating on local AI, agent tooling and reproducible benchmarks.
 
-### Self-hosting & smart home
-- Building out my **own server** as the base for local AI services
-- Integrating door stations, NVR cameras and local AI models
-
-### Security
-- Ongoing self-study in **cybersecurity** and privacy-preserving system design
-
-## 🧾 Also
-I take on client work building desktop automation tools for small businesses.
-
-## 🔭 Currently interested in
-- Making local models meaningfully faster without losing output quality
-- Helping small local models operate real user interfaces reliably
-- Privacy-friendly AI that works without the cloud
-- Open, reproducible evaluation of small models
-
----
-
-*Languages: German, Polish & English · Open to interesting projects and collaboration*
+[Models and datasets on Hugging Face](https://huggingface.co/TimGasch) · German, Polish & English
