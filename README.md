@@ -27,7 +27,6 @@ I'm building an experimental harness for running LLM agents. I want to be able t
 | [Fovea](https://github.com/TimGasch/fovea) | Local GUI grounding and MCP integration for coding agents |
 | [llama.cpp RDNA3](https://github.com/TimGasch/llamacpp-mtp-speculative-rdna3) | Experimental speculative decoding optimizations for AMD GPUs |
 | FoveaBench-Real | Tests whether predicted clicks land on the right UI element in real screenshots |
-| Tool-Calling Benchmark | Evaluates multi-step tool use across five difficulty levels |
 
 ## Technologies
 
