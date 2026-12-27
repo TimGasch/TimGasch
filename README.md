@@ -1,24 +1,48 @@
-# Hi, I'm Tim 👋
+# Hi, I'm Tim
 
-I'm a 16-year-old student and solo developer from Germany. I train small models that help AI agents use desktop apps and browsers, and I work on making local LLMs faster on AMD GPUs.
+I'm a 16-year-old solo developer from Germany. I train tiny neural networks from scratch and optimize local LLM inference on consumer hardware. My goal is to run AI agents efficiently and privately, entirely on-device.
 
-## How does a local agent know where to click?
+[GitHub](https://github.com/TimGasch) · [Hugging Face](https://huggingface.co/TimGasch) · German, English & Polish
 
-An agent can decide to open Settings and still miss the gear icon. I built [Fovea](https://github.com/TimGasch/fovea) to handle that step. Give it a screenshot and an instruction like *“Click the settings icon”* and it returns a point on the screen. Coding agents can use it locally through an MCP server.
+## Currently building
 
-- **Saccade** is my family of GUI grounding models trained from scratch. I'm currently working on new versions of Saccade that perform significantly better than the previous releases. The released weights are on Hugging Face for [Saccade-1 6M](https://huggingface.co/TimGasch/saccade-1-6m), [Saccade-1 29M](https://huggingface.co/TimGasch/saccade-1-29m) and [Saccade-1.1 6M](https://huggingface.co/TimGasch/saccade-1.1-6m).
-- **FoveaBench-Real** is my benchmark for testing whether a predicted click lands on the intended element in real Windows and browser screenshots.
+### [Stoker](https://github.com/TimGasch/stoker) — Local LLM Inference Engine
 
-## Local inference and evaluation
+I'm building Stoker in C++20 and Vulkan to run local LLMs on AMD Radeon RDNA 3 GPUs under Windows. It supports GGUF models, speculative decoding and an OpenAI-compatible API.
 
-I experiment with [speculative decoding in llama.cpp](https://github.com/TimGasch/llamacpp-mtp-speculative-rdna3) using Vulkan on AMD RDNA 3. I also compare how quantization affects memory use, generation speed and output quality.
+### Saccade-2 — Tiny GUI Grounding Models
 
-To see how well small models like Gemma and Qwen handle longer tasks, I built a tool-calling benchmark with five difficulty levels based on the number of calls required.
+Given a screenshot and an instruction like “Click the settings icon,” a Saccade model predicts where to click. For Saccade-2, I'm testing new architectures to improve accuracy while keeping the models small and fast enough for real-time interaction.
 
-## At home
+**Previous releases** · [Saccade-1 6M](https://huggingface.co/TimGasch/saccade-1-6m) · [Saccade-1 29M](https://huggingface.co/TimGasch/saccade-1-29m) · [Saccade-1.1 6M](https://huggingface.co/TimGasch/saccade-1.1-6m)
 
-My home server runs a voice assistant that usually answers in 2–3 seconds, including speech recognition, LLM inference and speech synthesis. It also handles a very specific computer vision task — letting me know when my cat is waiting at the front door. 🐈
+### Modular LLM Harness — Agent Infrastructure
 
-I also build desktop automation tools for small businesses. I'm open to collaborating on local AI, agent tooling and reproducible benchmarks.
+I'm building an experimental harness for running LLM agents. I want to be able to swap one component at a time, so I can test how a different model, tool or context management strategy changes an agent's behavior.
 
-[Models and datasets on Hugging Face](https://huggingface.co/TimGasch) · German, Polish & English
+## Other projects & research
+
+| Project | Description |
+| --- | --- |
+| [Fovea](https://github.com/TimGasch/fovea) | Local GUI grounding and MCP integration for coding agents |
+| [llama.cpp RDNA3](https://github.com/TimGasch/llamacpp-mtp-speculative-rdna3) | Experimental speculative decoding optimizations for AMD GPUs |
+| FoveaBench-Real | Tests whether predicted clicks land on the right UI element in real screenshots |
+| Tool-Calling Benchmark | Evaluates multi-step tool use across five difficulty levels |
+
+## Technologies
+
+**Languages**  
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white) ![Rust](https://img.shields.io/badge/Rust-292929?style=flat-square&logo=rust&logoColor=white) ![Lua](https://img.shields.io/badge/Lua-2C2D72?style=flat-square&logo=lua&logoColor=white)
+
+**AI & Compute**  
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white) ![Vulkan](https://img.shields.io/badge/Vulkan-AC162C?style=flat-square&logo=vulkan&logoColor=white) ![Hugging Face](https://img.shields.io/badge/Hugging%20Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black) ![AMD](https://img.shields.io/badge/AMD-ED1C24?style=flat-square&logo=amd&logoColor=white)
+
+## 🐈 Beyond the code
+
+My home server runs a local voice assistant that usually responds in 2–3 seconds, including speech recognition, LLM inference and speech synthesis.
+
+It also handles one of my most important computer vision tasks — letting me know when my cat is waiting at the front door.
+
+---
+
+*I'm open to collaborations on local AI, efficient inference, computer-use agents and machine learning research.*
